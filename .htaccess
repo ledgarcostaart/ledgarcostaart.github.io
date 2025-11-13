@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /Ledger/
+
+# 1️⃣ Redirect requests for *.html to extensionless URLs (permanent)
+RewriteCond %{THE_REQUEST} "\.html"
+RewriteRule ^(.+)\.html$ /Ledger/$1 [R=301,L]
+
+# 2️⃣ When an extensionless request matches a .html file, serve the .html file internally
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^([^/]+)/?$ $1.html [L]
+</IfModule>
